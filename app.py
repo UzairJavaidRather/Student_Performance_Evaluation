@@ -24,3 +24,27 @@ if st.button("Predict Performance"):
    prediction = max(0, min(100, prediction))
 
    st.success(f"Predicted Student Performance Score: {prediction:.2f}")
+
+   if prediction >= 75:
+      st.success("Overall assessment: The student is doing good.")
+   elif prediction >= 50:
+      st.warning("Overall assessment: The student is doing fairly well but needs improvement.")
+   else:
+      st.error("Overall assessment: The student needs significant improvement.")
+
+   recommendations = []
+   if study_hours < 4:
+      recommendations.append("Increase focused study time to at least 4 hours per day.")
+   if attendance < 75:
+      recommendations.append("Improve attendance to at least 75% by attending classes regularly.")
+   if mental_health < 6:
+      recommendations.append("Give more attention to mental well-being through breaks, support, or counselling.")
+   if sleep_hours < 7:
+      recommendations.append("Aim for 7 to 9 hours of sleep each night to improve concentration.")
+
+   if recommendations:
+      st.subheader("Recommended changes")
+      for recommendation in recommendations:
+         st.write(f"- {recommendation}")
+   else:
+      st.info("The current habits are strong. Maintain them consistently and continue reviewing progress.")
